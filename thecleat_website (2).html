@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>THE CLEAT — Interchangeable Sole Sports Shoe</title>
+  <style>
+    :root{
+      --black:#0b0b0b;
+      --white:#ffffff;
+      --red:#d62828;
+      --muted:#f3f3f3;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:var(--white); color:var(--black);}
+    header{background:var(--black); color:var(--white); padding:36px 20px; text-align:center}
+    header h1{margin:0;font-size:2.25rem;letter-spacing:1px}
+    header p{margin:8px 0 0;opacity:0.85}
+
+    .container{max-width:1100px;margin:40px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:30px}
+
+    .card{background:var(--white);border-radius:var(--radius);box-shadow:0 6px 18px rgba(11,11,11,0.06);padding:24px}
+    .hero{display:flex;gap:24px;align-items:center}
+    .hero .img{flex:1}
+    .hero img{width:100%;border-radius:10px;border:4px solid var(--black)}
+    .info{flex:1}
+    .badge{display:inline-block;padding:6px 10px;background:var(--black);color:var(--white);border-radius:999px;font-weight:700}
+    h2{margin:8px 0 12px;font-size:1.5rem}
+    p.lead{margin:0 0 16px;color:#333}
+
+    .options{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .option{padding:10px 12px;border-radius:10px;border:1px solid #ddd;cursor:pointer}
+    .option.active{border-color:var(--black);font-weight:700}
+
+    .price{font-size:1.5rem;font-weight:800;margin-top:12px}
+
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:2px solid var(--black);background:var(--black);color:var(--white);font-weight:700}
+    .btn.secondary{background:transparent;color:var(--black);border:2px solid #eee}
+
+    .sidebar{position:sticky;top:28px}
+    .cart-card{background:var(--black);color:var(--white);padding:18px;border-radius:12px}
+    .cart-items{max-height:300px;overflow:auto;margin-top:12px}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.06)}
+    .cart-item img{width:64px;height:48px;object-fit:cover;border-radius:8px;border:2px solid rgba(255,255,255,0.06)}
+    .qty{display:inline-flex;align-items:center;gap:6px}
+    .qty button{background:transparent;border:1px solid rgba(255,255,255,0.12);color:var(--white);padding:4px 8px;border-radius:6px;cursor:pointer}
+    .total{margin-top:12px;font-weight:800}
+    .checkout{margin-top:12px;display:flex;gap:8px}
+
+    .contact{margin-top:30px;padding:18px;border-radius:12px;background:var(--muted);}
+    .contact h3{margin-top:0}
+    .form-row{display:flex;gap:8px;margin-top:8px}
+    .form-row input,.form-row textarea{flex:1;padding:10px;border-radius:8px;border:1px solid #ddd}
+    .form-row textarea{min-height:90px;resize:vertical}
+
+    footer{margin-top:40px;padding:18px;text-align:center;color:#666}
+
+    @media (max-width:900px){.grid{grid-template-columns:1fr;}.sidebar{position:static}}
+
+    .accent{color:var(--red)}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>THE CLEAT</h1>
+    <p><span class="badge">Interchangeable Sole</span> — One shoe. Multiple games. Zero compromises.</p>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card" aria-labelledby="product-title">
+        <div class="hero">
+          <div class="img">
+            <img src="https://via.placeholder.com/780x520?text=THE+CLEAT+Product" alt="THE CLEAT shoe with interchangeable sole">
+          </div>
+          <div class="info">
+            <div class="badge">New</div>
+            <h2 id="product-title">THE CLEAT — Performance Sports Shoe</h2>
+            <p class="lead">A high-performance sports shoe designed for athletes who switch sports. The CLEAT’s quick-release interchangeable sole system lets you swap between basketball, football, and soccer soles in seconds.</p>
+
+            <div>
+              <strong>Choose package</strong>
+              <div class="options" id="packages">
+                <div class="option" data-id="basic" data-price="175">Basic — 1 Shoe + 1 Sole</div>
+                <div class="option" data-id="bundle" data-price="240">Bundle — 1 Shoe + 3 Soles (Basketball, Football, Soccer)</div>
+              </div>
+            </div>
+
+            <div class="price" id="price">$175</div>
+
+            <div class="cta">
+              <button class="btn" id="addToCart">Add to Cart</button>
+              <a class="btn secondary" id="viewSpecs" href="#specs">View Specs</a>
+            </div>
+
+            <div style="margin-top:14px;color:#555;font-size:0.95rem">
+              <strong class="accent">Fast swap:</strong> tool-free release system — swap in under 10 seconds.
+            </div>
+
+            <div style="margin-top:18px;font-size:0.92rem;color:#333">
+              <strong>Colors:</strong>
+              <span style="display:inline-block;margin-left:8px">Black/White (Core)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="specs" style="margin-top:22px">
+          <h3>Specs</h3>
+          <ul>
+            <li>Upper: breathable knit</li>
+            <li>Locking mechanism: alloy quick-release</li>
+            <li>Soles included with bundle: Basketball, Football, Soccer</li>
+            <li>Sizes: 6 — 13 (select on checkout)</li>
+          </ul>
+        </div>
+
+        <div class="contact" id="contact">
+          <h3>Contact</h3>
+          <p>If you have questions or want wholesale pricing, email us or send a message using the form below.</p>
+          <div class="form-row">
+            <input id="contact-name" placeholder="Your name" />
+            <input id="contact-email" placeholder="Email" />
+          </div>
+          <div style="margin-top:8px">
+            <textarea id="contact-message" placeholder="Your message"></textarea>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="btn" id="sendMessage">Send message</button>
+            <a href="mailto:hello@thecleat.com" class="btn secondary">Email: hello@thecleat.com</a>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="sidebar">
+        <div class="cart-card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong>Cart</strong><small id="cartCount">0 items</small></div>
+          <div class="cart-items" id="cartItems">
+            <div style="padding:18px 0;color:rgba(255,255,255,0.6)">Your cart is empty</div>
+          </div>
+
+          <div class="total" id="cartTotal">Total: $0</div>
+          <div class="checkout">
+            <button class="btn" id="checkout">Checkout</button>
+            <button class="btn secondary" id="clearCart">Clear</button>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+        <div class="card" style="padding:16px;text-align:center">
+          <h4 style="margin:0">Why THE CLEAT?</h4>
+          <p style="margin:10px 0 0;color:#444">One shoe, multiple sports — save space, money, and swap quickly between games.</p>
+          <div style="margin-top:12px">
+            <small style="color:#777">Black • White • Accent Red</small>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <small>© 2025 THE CLEAT — Designed in the USA • All rights reserved</small>
+    </footer>
+  </main>
+
+  <script>
+    const products = {
+      basic: {id:'basic',name:'THE CLEAT — Basic',price:175,qty:1,image:'https://via.placeholder.com/160x120?text=Basic'},
+      bundle:{id:'bundle',name:'THE CLEAT — Bundle (3 soles)',price:240,qty:1,image:'https://via.placeholder.com/160x120?text=Bundle'}
+    }
+
+    const packagesEl = document.getElementById('packages')
+    const priceEl = document.getElementById('price')
+    let selected = 'basic'
+
+    function setActive(id){
+      selected = id
+      Array.from(packagesEl.children).forEach(ch=>{
+        ch.classList.toggle('active', ch.dataset.id===id)
+      })
+      priceEl.textContent = '$' + products[id].price
+    }
+
+    Array.from(packagesEl.children).forEach(ch=>{
+      ch.addEventListener('click',()=>setActive(ch.dataset.id))
+    })
+    setActive('basic')
+
+    let cart = []
+    const cartItemsEl = document.getElementById('cartItems')
+    const cartTotalEl = document.getElementById('cartTotal')
+    const cartCountEl = document.getElementById('cartCount')
+
+    function renderCart(){
+      cartItemsEl.innerHTML=''
+      if(cart.length===0){
+        cartItemsEl.innerHTML = '<div style="padding:18px 0;color:rgba(255,255,255,0.6)">Your cart is empty</div>'
+      } else {
+        cart.forEach((it,idx)=>{
+          const div = document.createElement('div'); div.className='cart-item';
+          div.innerHTML = `
+            <img src="${it.image}" alt="${it.name}" />
+            <div style="flex:1;color:var(--white)">
+              <div style="font-weight:700">${it.name}</div>
+              <div style="font-size:0.9rem;opacity:0.9">$${it.price} • Qty: <span>${it.qty}</span></div>
+            </div>
+            <div style="text-align:right">
+              <div class="qty">
+                <button data-idx="${idx}" class="dec">-</button>
+                <button data-idx="${idx}" class="inc">+</button>
+              </div>
+            </div>
+          `
+          cartItemsEl.appendChild(div)
+        })
+      }
+      const total = cart.reduce((s,i)=>s + i.price * i.qty,0)
+      cartTotalEl.textContent = 'Total: $' + total
+      cartCountEl.textContent = cart.reduce((s,i)=>s+i.qty,0) + ' items'
+
+      Array.from(document.getElementsByClassName('inc')).forEach(btn=>btn.addEventListener('click',e=>{
+        const i = Number(e.currentTarget.dataset.idx); cart[i].qty++; renderCart();
+      }))
+      Array.from(document.getElementsByClassName('dec')).forEach(btn=>btn.addEventListener('click',e=>{
+        const i = Number(e.currentTarget.dataset.idx);
+        cart[i].qty--; if(cart[i].qty<=0) cart.splice(i,1); renderCart();
+      }))
+    }
+
+    document.getElementById('addToCart').addEventListener('click',()=>{
+      const prod = products[selected]
+      const existing = cart.find(i=>i.id===prod.id)
+      if(existing){ existing.qty++ } else { cart.push({...prod}) }
+      renderCart()
+      const orig = document.querySelector('.btn#addToCart')
+      orig.textContent = 'Added ✓'
+      setTimeout(()=>orig.textContent='Add to Cart',900)
+    })
+
+    document.getElementById('clearCart').addEventListener('click',()=>{ cart = []; renderCart() })
+
+    document.getElementById('checkout').addEventListener('click',()=>{
+      if(cart.length===0){ alert('Your cart is empty.'); return }
+      let body = 'Order from THE CLEAT%0D%0A%0D%0A'
+      cart.forEach(it=>{
+        body += `${it.name} — Qty: ${it.qty} — $${it.price * it.qty}%0D%0A`
+      })
+      const total = cart.reduce((s,i)=>s + i.price * i.qty,0)
+      body += `%0D%0ATotal: $${total}%0D%0A%0D%0A`;
+      body += 'Please include size for the shoe (e.g. US 9):%0D%0A%0D%0AContact email:%0D%0A'
+      const mailto = `mailto:orders@thecleat.com?subject=${encodeURIComponent('New Order — THE CLEAT')}&body=${body}`
+      window.location.href = mailto
+    })
+
+    document.getElementById('sendMessage').addEventListener('click',()=>{
+      const name = document.getElementById('contact-name').value || 'No name'
+      const email = document.getElementById('contact-email').value || 'No email'
+      const message = document.getElementById('contact-message').value || ''
+      const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`
+      window.location.href = `mailto:hello@thecleat.com?subject=${encodeURIComponent('Contact — THE CLEAT')}&body=${body}`
+    })
+
+    renderCart()
+  </script>
+</body>
+</html>
